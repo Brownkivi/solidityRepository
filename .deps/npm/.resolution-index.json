@@ -191,5 +191,23 @@
   "@openzeppelin/contracts@5.6.1/token/ERC20/extensions/ERC20Burnable.sol": {
     "../ERC20.sol": ".deps/npm/@openzeppelin/contracts@5.6.1/token/ERC20/ERC20.sol",
     "../../../utils/Context.sol": ".deps/npm/@openzeppelin/contracts@5.6.1/utils/Context.sol"
+  },
+  "contracts/contractExtend/MyContract.sol": {
+    "./Ownable.sol": "contracts/contractExtend/Ownable.sol",
+    "./Pauseable.sol": "contracts/contractExtend/Pauseable.sol",
+    "__sources__": {
+      "contracts/contractExtend/MyContract.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.19;\r\n\r\nimport \"./Ownable.sol\";\r\nimport \"./Pauseable.sol\";\r\n\r\ncontract MyContract is Ownalbe, Pauseable {\r\n    uint256 public value;\r\n    \r\n    function setValue(uint256 _value) public onlyOwner whenNotPaused {\r\n        value = _value;\r\n    }\r\n    \r\n    function pause() public onlyOwner {\r\n        _pause();\r\n    }\r\n    \r\n    function unpause() public onlyOwner {\r\n        _unpause();\r\n    }\r\n}",
+        "file": "contracts/contractExtend/MyContract.sol"
+      },
+      "contracts/contractExtend/Ownable.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.19;\r\n\r\n\r\ncontract Ownalbe {\r\n    address public owner;\r\n\r\n    \r\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\r\n\r\n    constructor() {\r\n        owner = msg.sender;\r\n        emit OwnershipTransferred(address(0), msg.sender);\r\n    }\r\n    \r\n    modifier onlyOwner() {\r\n        require(msg.sender == owner, \"Only owner\");\r\n        _;\r\n    }\r\n    \r\n    function transferOwnership(address newOwner) public onlyOwner {\r\n        require(newOwner != address(0), \"Invalid address\");\r\n        emit OwnershipTransferred(owner, newOwner);\r\n        owner = newOwner;\r\n    }\r\n}",
+        "file": "contracts/contractExtend/Ownable.sol"
+      },
+      "contracts/contractExtend/Pauseable.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.19;\r\n\r\ncontract Pauseable {\r\n    bool public paused;\r\n    event Paused(address account);\r\n    event Unpaused(address account);\r\n    \r\n    modifier whenNotPaused() {\r\n        require(!paused, \"Contract is paused\");\r\n        _;\r\n    }\r\n    \r\n    modifier whenPaused() {\r\n        require(paused, \"Contract is not paused\");\r\n        _;\r\n    }\r\n    \r\n    function _pause() internal whenNotPaused {\r\n        paused = true;\r\n        emit Paused(msg.sender);\r\n    }\r\n    \r\n    function _unpause() internal whenPaused {\r\n        paused = false;\r\n        emit Unpaused(msg.sender);\r\n    }\r\n}",
+        "file": "contracts/contractExtend/Pauseable.sol"
+      }
+    }
   }
 }

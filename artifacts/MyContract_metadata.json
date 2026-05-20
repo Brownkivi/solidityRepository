@@ -1,0 +1,186 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "Paused",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "Unpaused",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "pause",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "paused",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_value",
+						"type": "uint256"
+					}
+				],
+				"name": "setValue",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "unpause",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "value",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/contractExtend/MyContract.sol": "MyContract"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/contractExtend/MyContract.sol": {
+			"keccak256": "0xe2e697f1a3cee659b8a7b55096417090926e823a51c3411301116af27b4660d7",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d1a7ac5bdef12a4c906135709aec62aa9c4b4cb128692a4420b24cdbbc81305f",
+				"dweb:/ipfs/QmZqx3d57Am5krPfL2g3t4JRK1QSsrNAJfRMMDxnqSV97n"
+			]
+		},
+		"contracts/contractExtend/Ownable.sol": {
+			"keccak256": "0x69b7b374959df711d597b6ab9d130659533537471374a602f3f7c6321f36a3ca",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://61dad936e872ea3019298961709ec341398e0c30fd69e54f82b31c7e2dc8b419",
+				"dweb:/ipfs/QmWnEXw99ynDWX9bVtDwc8rVyNaP2k5NZeTMJVRwLYmYRP"
+			]
+		},
+		"contracts/contractExtend/Pauseable.sol": {
+			"keccak256": "0x73ae9ad78a1b5c835e16dda5ea2396e9068f4d1c1a03552867792ffcd25a3ad8",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://43b2bf53e0aa345aa1186e926016126aa68c40a17db8f57dfb3409056ef7c622",
+				"dweb:/ipfs/QmfSVbxmRYgFihZ4CSjEPgAUfuZuXPVbecs9s6TpGZVPEF"
+			]
+		}
+	},
+	"version": 1
+}
