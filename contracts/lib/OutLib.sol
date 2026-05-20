@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+library OutMath {
+    // TODO: 实现平方根（Newton-Raphson方法）
+    function sqrt(uint256 x) public  pure returns (uint256) {
+         if (x == 0) return 0;
+        
+        uint256 z = (x + 1) / 2;
+        uint256 y = x;
+        
+        while (z < y) {
+            y = z;
+            z = (x / z + z) / 2;
+        }
+        
+        return y;
+        // 提示：y = (y + x/y) / 2
+    }
+    
+    // TODO: 实现最大公约数
+    function gcd(uint256 a, uint256 b) public  pure returns (uint256) {
+        // 提示：使用辗转相除法
+         while (b != 0) {
+            uint256 temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    }
+    
+
+}
